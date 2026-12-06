@@ -15,10 +15,15 @@ REVIEW = (
 )
 
 
+def entry_path(folder):
+    """Resolve the entry file path inside the output folder."""
+    return os.path.join(folder, "entry.txt")
+
+
 def publish():
     folder = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(folder, exist_ok=True)
-    path = os.path.join(folder, "entry.txt")
+    path = entry_path(folder)
     with open(path, "w", encoding="utf-8") as out:
         out.write(REVIEW)
     os.chmod(path, 0o644)
